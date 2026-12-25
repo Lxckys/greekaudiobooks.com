@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);margin-top:60px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ΡΥΘΜΙΣΕΙΣ: συμπληρώστε τα δικά σας στοιχεία (το anon/publishable key είναι δημόσιο, ΠΟΤΕ το secret/service_role)
-const CONFIG={url:'',key:'',youtube:'https://www.youtube.com/',email:'info@example.com'};
+const CONFIG={url:'',key:'',youtube:'http://www.youtube.com/channel/UCT2bLN7Uh8ITF__0JyIEXwg/',email:'info@example.com'};
 const $=s=>document.querySelector(s), au=$('#au');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
