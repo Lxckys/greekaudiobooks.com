@@ -88,7 +88,10 @@ const DEMO=[
 const AUDIO_BY_TITLE={
   'Τὸ Χριστόψωμο':'./track1.mp3',
   'Τὸ κρυφὸ Μανδράκι':'./track2.mp3',
-  'Ὁ Γιαννάκης':'./track3.mp3'
+  'Ὁ Γιαννάκης':'./track3.mp3',
+  'Ἱστορία ἑνὸς πιθήκου':'./track4.mp3',
+  'Ἡ ἑορτή τοῦ πατρός μου':'./track5.mp3',
+  'Ἐπικήδειος':'./track6.mp3'
 };
 const sb=CONFIG.url&&window.supabase?supabase.createClient(CONFIG.url,CONFIG.key):null;
 const fileURL=(bucket,path)=>path&&sb?sb.storage.from(bucket).getPublicUrl(path).data.publicUrl:'';
