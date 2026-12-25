@@ -7,37 +7,50 @@
 <meta name="description" content="Ακούστε ελληνικά audiobooks online: λογοτεχνία, φιλοσοφία, ιστορία και παιδικά βιβλία.">
 <meta property="og:title" content="Αφήγηση | Ελληνικά audiobooks">
 <meta property="og:description" content="Βιβλία που ακούγονται, στα ελληνικά.">
-<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#12100e;--card:#1f1b16;--line:#453d30;--gold:#dba640;--text:#f4eee3}
+:root{color-scheme:dark;--bg:#0f0d0a;--card:#1a1510;--card-hover:#241d16;--line:#3a3024;--gold:#d49b35;--gold-light:#eec474;--text:#f2ebd9;--text-muted:#b8aa94}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Commissioner,system-ui,sans-serif;padding-bottom:190px}
-h1,h2,h3{font-family:'GFS Didot',serif;font-weight:400;line-height:1.2}
-h1{font-size:clamp(2.1rem,6vw,4.2rem);margin:16px 0}
-h2{margin-top:48px}h3{margin:10px 0 0;font-size:1.1rem}
-a{color:inherit;text-decoration:none}a:hover{color:var(--gold)}
-header,main,footer{max-width:1100px;margin:auto;padding:16px 20px}
+body{margin:0;background:radial-gradient(ellipse at top,#22180f 0%,var(--bg) 65%);color:var(--text);font:16px/1.6 Commissioner,system-ui,sans-serif;padding-bottom:195px;min-height:100vh}
+h1,h2,h3{font-family:'GFS Didot',serif;font-weight:400;line-height:1.2;color:#fdfbf7}
+h1{font-size:clamp(2.2rem,6vw,4rem);margin:16px 0;letter-spacing:0.5px}
+h2{margin-top:52px;font-size:1.8rem;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--gold-light)}
+h3{margin:12px 0 2px;font-size:1.15rem;color:#fff}
+a{color:inherit;text-decoration:none;transition:color .2s}a:hover{color:var(--gold-light)}
+header,main,footer{max-width:1140px;margin:auto;padding:16px 20px}
 header,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.logo{font:1.8rem 'GFS Didot',serif;color:var(--gold);margin-right:auto}
-nav{font-size:.9rem}#menu{display:none}
-button,.btn,input,select,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;max-width:100%}
-button,.btn{cursor:pointer}
-.gold,.gold:hover{background:var(--gold);color:#1b1304;border-color:var(--gold);font-weight:600}
+header{border-bottom:1px solid rgba(212,155,53,0.15);padding-bottom:20px;padding-top:20px}
+.logo{font:2.1rem 'GFS Didot',serif;color:var(--gold);margin-right:auto;text-shadow:0 2px 4px rgba(0,0,0,0.5)}
+nav{font-size:.92rem;gap:18px}#menu{display:none}
+button,.btn,input,select,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 16px;max-width:100%;transition:all .2s}
+button,.btn{cursor:pointer;font-weight:500}
+button:hover,.btn:hover{border-color:var(--gold);background:var(--card-hover)}
+.gold,.gold:hover{background:linear-gradient(135deg,var(--gold) 0%,#b57f24 100%);color:#120b03;border-color:var(--gold);font-weight:600;box-shadow:0 4px 12px rgba(212,155,53,0.25)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.hero{padding:40px 0 48px;border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}
-.cover{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px 9px 9px 3px;box-shadow:0 12px 24px #0009;transition:transform .2s}
-a:hover>.cover{transform:translateY(-5px)}
-div.cover{display:flex;flex-direction:column;justify-content:space-between;padding:18px 14px;border-left:9px solid #0006;background:hsl(var(--h) 38% 23%);font:1.25rem/1.3 'GFS Didot',serif;color:#f6e3b4}
-div.cover small{font-size:.75rem}
-.book{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:40px;align-items:start}
-.form{display:grid;gap:10px;max-width:520px}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item b{margin-right:auto}
-#player{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--gold);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-#player>div{max-width:1100px;margin:4px auto;justify-content:center}
-#seek{flex:1;padding:0}input[type=range]{accent-color:var(--gold)}
-footer{border-top:1px solid var(--line);margin-top:60px}
-@media(max-width:700px){#menu{display:block}nav{display:none;width:100%;flex-direction:column;align-items:flex-start}nav.open{display:flex}.book{grid-template-columns:1fr}.book .cover{max-width:220px}#vol{display:none}}
+.hero{padding:54px 0 54px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(212,155,53,.07) 0%,transparent 100%);border-radius:0 0 16px 16px;margin-bottom:20px}
+.hero p{font-size:1.15rem;color:var(--text-muted);max-width:650px;margin-top:8px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:32px 22px}
+.card-link{display:flex;flex-direction:column}
+.cover{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;border-left:5px solid rgba(0,0,0,.45);box-shadow:0 12px 28px rgba(0,0,0,.65), inset 1px 1px 0 rgba(255,255,255,.1);transition:transform .25s ease,box-shadow .25s ease}
+a:hover>.cover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,.85), 0 0 0 1px rgba(212,155,53,0.3)}
+div.cover{display:flex;flex-direction:column;justify-content:space-between;padding:18px 14px;background:linear-gradient(150deg,#2e2419,#140e08);font:1.2rem/1.3 'GFS Didot',serif;color:#f6e3b4;border:1px solid var(--line)}
+div.cover small{font-size:.75rem;color:var(--text-muted)}
+.book{display:grid;grid-template-columns:minmax(0,290px) 1fr;gap:44px;align-items:start;background:rgba(26,21,16,0.4);padding:24px;border-radius:12px;border:1px solid rgba(212,155,53,0.15)}
+.book .cover{max-width:100%;border-radius:8px}
+.book-meta{margin:16px 0 24px;color:var(--text-muted);font-size:.95rem;line-height:1.7}
+.book-meta b{color:#fff}
+.form{display:grid;gap:12px;max-width:520px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item b{margin-right:auto}
+#player{position:fixed;bottom:0;left:0;right:0;background:rgba(26,21,16,0.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:2px solid var(--gold);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,0.7);z-index:100}
+#player>div{max-width:1140px;margin:6px auto}
+#now{display:flex;align-items:center;gap:12px}
+#now img{width:42px;height:62px;object-fit:cover;border-radius:4px;border:1px solid var(--line);box-shadow:0 4px 8px rgba(0,0,0,0.4)}
+#now-info{display:flex;flex-direction:column;gap:2px}
+#now-title{font-family:'GFS Didot',serif;font-size:1.1rem;color:#fff}
+#now-author{font-size:0.8rem;color:var(--text-muted)}
+#seek{flex:1;padding:0;height:6px}input[type=range]{accent-color:var(--gold)}
+footer{border-top:1px solid var(--line);margin-top:68px;padding-top:28px;padding-bottom:28px;font-size:.9rem;color:var(--text-muted)}
+@media(max-width:700px){#menu{display:block}nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding-top:10px}nav.open{display:flex}.book{grid-template-columns:1fr;padding:16px}.book .cover{max-width:210px;margin:0 auto}#vol{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -59,12 +72,12 @@ footer{border-top:1px solid var(--line);margin-top:60px}
 </footer>
 <div id="player" hidden>
 <div class="row" id="now"></div>
-<div class="row">
-<button id="back" aria-label="15 δευτερόλεπτα πίσω">−15″</button><button id="pp" class="gold">Παύση</button><button id="fwd" aria-label="15 δευτερόλεπτα μπροστά">+15″</button>
+<div class="row" style="margin-top:12px;margin-bottom:10px;">
+<button id="back" aria-label="15 δευτερόλεπτα πίσω">−15″</button><button id="pp" class="gold" style="min-width:110px">Παύση</button><button id="fwd" aria-label="15 δευτερόλεπτα μπροστά">+15″</button>
 <select id="rate" aria-label="Ταχύτητα"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select>
 <input id="vol" type="range" max="1" step="0.05" value="1" aria-label="Ένταση">
 </div>
-<div class="row"><span id="cur">0:00</span><input id="seek" type="range" value="0" aria-label="Πρόοδος"><span id="dur">0:00</span></div>
+<div class="row"><span id="cur" style="font-variant-numeric:tabular-nums;font-size:0.85rem">0:00</span><input id="seek" type="range" value="0" aria-label="Πρόοδος"><span id="dur" style="font-variant-numeric:tabular-nums;font-size:0.85rem">0:00</span></div>
 <audio id="au" preload="metadata"></audio>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -93,6 +106,18 @@ const AUDIO_BY_TITLE={
   'Ἡ ἑορτή τοῦ πατρός μου':'./track5.mp3',
   'Ἐπικήδειος':'./track6.mp3'
 };
+const svgCover=(title,author,hue)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="hsl(${hue},36%,24%)"/><stop offset="100%" stop-color="hsl(${hue},42%,11%)"/></linearGradient></defs>
+    <rect width="600" height="900" fill="url(#g)"/>
+    <rect x="28" y="28" width="544" height="844" fill="none" stroke="#dba640" stroke-opacity="0.55" stroke-width="3"/>
+    <text x="300" y="380" text-anchor="middle" fill="#f6e3b4" font-family="Georgia,serif" font-size="44">${title}</text>
+    <text x="300" y="455" text-anchor="middle" fill="#dba640" font-family="sans-serif" font-size="26">${author}</text>
+  </svg>`
+);
+const COVER_BY_TITLE=Object.fromEntries(
+  DEMO.map((d,i)=>[d[0],svgCover(d[0],d[1],(i*48+20)%360)])
+);
 const sb=CONFIG.url&&window.supabase?supabase.createClient(CONFIG.url,CONFIG.key):null;
 const fileURL=(bucket,path)=>path&&sb?sb.storage.from(bucket).getPublicUrl(path).data.publicUrl:'';
 let books=[],current=null,editing=null,query='';
@@ -102,7 +127,9 @@ async function load(){
     books=DEMO.map((d,i)=>({
       id:'demo'+i,title:d[0],author:d[1],category:d[2],description:d[3],plays:d[4],
       narrator:'Δείγμα',duration:60,published:true,featured:i===0,
-      published_on:`2026-12-${20-i}`,audio:AUDIO_BY_TITLE[d[0]]||''
+      published_on:`2026-12-${20-i}`,
+      audio:AUDIO_BY_TITLE[d[0]]||'',
+      cover:COVER_BY_TITLE[d[0]]||''
     }));
     return;
   }
@@ -112,11 +139,11 @@ async function load(){
 }
 const live=()=>books.filter(b=>b.published&&b.published_on<=today());
 const cats=()=>[...new Set([...CATS,...books.map(b=>b.category)])];
-const cover=b=>b.cover?`<img class="cover" loading="lazy" src="${esc(b.cover)}" alt="Εξώφυλλο: ${esc(b.title)}">`:`<div class="cover" style="--h:${[...b.title].reduce((n,c)=>n+c.charCodeAt(0),0)%360}"><span>${esc(b.title)}</span><small>${esc(b.author)}</small></div>`;
-const grid=l=>l.length?`<div class="grid">${l.map(b=>`<a href="#book/${b.id}">${cover(b)}<h3>${esc(b.title)}</h3><small>${esc(b.author)}</small></a>`).join('')}</div>`:'<p>Δεν βρέθηκαν audiobooks. Δοκιμάστε άλλη αναζήτηση ή κατηγορία.</p>';
+const cover=b=>b.cover?`<img class="cover" loading="lazy" src="${esc(b.cover)}" alt="Εξώφυλλο: ${esc(b.title)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cover',style:'--h:${[...b.title].reduce((n,c)=>n+c.charCodeAt(0),0)%360}',innerHTML:'<span>${esc(b.title)}</span><small>${esc(b.author)}</small>'}))">`:`<div class="cover" style="--h:${[...b.title].reduce((n,c)=>n+c.charCodeAt(0),0)%360}"><span>${esc(b.title)}</span><small>${esc(b.author)}</small></div>`;
+const grid=l=>l.length?`<div class="grid">${l.map(b=>`<a class="card-link" href="#book/${b.id}">${cover(b)}<h3>${esc(b.title)}</h3><small style="color:var(--text-muted);font-size:0.85rem">${esc(b.author)}</small></a>`).join('')}</div>`:'<p>Δεν βρέθηκαν audiobooks. Δοκιμάστε άλλη αναζήτηση ή κατηγορία.</p>';
 const section=(t,l)=>l.length?`<h2>${t}</h2>${grid(l)}`:'';
 const popular=l=>[...l].sort((a,b)=>b.plays-a.plays);
-const chips=()=>`<div class="row">${cats().map(c=>`<a class="btn" href="#library/${esc(c)}">${esc(c)}</a>`).join('')}</div>`;
+const chips=()=>`<div class="row" style="margin-top:16px">${cats().map(c=>`<a class="btn" href="#library/${esc(c)}">${esc(c)}</a>`).join('')}</div>`;
 
 function render(){
   const[page,arg]=decodeURIComponent(location.hash.slice(1)||'home').split('/');
@@ -132,22 +159,22 @@ function render(){
   }else if(page==='book'){
     const b=all.find(x=>x.id===arg);
     if(!b){m.innerHTML='<p>Το audiobook δεν βρέθηκε. <a href="#library">Δείτε όλα τα audiobooks</a></p>';return}
-    m.innerHTML=`<div class="book">${cover(b)}<div><h1>${esc(b.title)}</h1><p>Συγγραφέας: ${esc(b.author)}<br>Αφήγηση: ${esc(b.narrator)}<br>Κατηγορία: ${esc(b.category)}<br>Διάρκεια: ${time(b.duration)}<br>Ανέβηκε: ${new Date(b.published_on).toLocaleDateString('el-GR')}</p><p>${esc(b.description)}</p><div class="row"><button class="gold" data-act="play" data-id="${b.id}">▶ Ακούστε</button><button data-act="fav" data-id="${b.id}">${store.get('fav',[]).includes(b.id)?'♥ Στα αγαπημένα':'♡ Αποθήκευση'}</button><button data-act="share" data-id="${b.id}">Κοινοποίηση</button>${b.youtube_url?.startsWith('https://')?`<a class="btn" target="_blank" rel="noopener" href="${esc(b.youtube_url)}">Δείτε στο YouTube</a>`:''}</div></div></div>${section('Παρόμοια',all.filter(x=>x.category===b.category&&x!==b).slice(0,5))}`;
+    m.innerHTML=`<div class="book">${cover(b)}<div><h1>${esc(b.title)}</h1><div class="book-meta">Συγγραφέας: <b>${esc(b.author)}</b><br>Αφήγηση: <b>${esc(b.narrator)}</b><br>Κατηγορία: <b>${esc(b.category)}</b><br>Διάρκεια: <b>${time(b.duration)}</b><br>Ανέβηκε: <b>${new Date(b.published_on).toLocaleDateString('el-GR')}</b></div><p style="font-size:1.05rem;line-height:1.7;margin-bottom:28px">${esc(b.description)}</p><div class="row"><button class="gold" data-act="play" data-id="${b.id}">▶ Ακούστε</button><button data-act="fav" data-id="${b.id}">${store.get('fav',[]).includes(b.id)?'♥ Στα αγαπημένα':'♡ Αποθήκευση'}</button><button data-act="share" data-id="${b.id}">Κοινοποίηση</button>${b.youtube_url?.startsWith('https://')?`<a class="btn" target="_blank" rel="noopener" href="${esc(b.youtube_url)}">Δείτε στο YouTube</a>`:''}</div></div></div>${section('Παρόμοια',all.filter(x=>x.category===b.category&&x!==b).slice(0,5))}`;
   }else if(page==='categories')m.innerHTML=`<h1>Κατηγορίες</h1>${chips()}`;
   else if(page==='popular')m.innerHTML=`<h1>Δημοφιλή</h1>${grid(popular(all).slice(0,24))}`;
   else if(page==='new')m.innerHTML=`<h1>Νέες Κυκλοφορίες</h1>${grid(all.slice(0,24))}`;
-  else if(page==='about')m.innerHTML='<h1>Σχετικά με εμάς</h1><p>Η Αφήγηση συγκεντρώνει σε ένα μέρος τα ελληνικά audiobooks του καναλιού μας, για να τα ακούτε όπου κι αν βρίσκεστε.</p>';
-  else if(page==='contact')m.innerHTML=`<h1>Επικοινωνία</h1><p>Γράψτε μας για προτάσεις, διορθώσεις ή θέματα δικαιωμάτων.</p><a class="btn gold" href="mailto:${esc(CONFIG.email)}">Στείλτε email</a>`;
+  else if(page==='about')m.innerHTML='<h1>Σχετικά με εμάς</h1><p style="font-size:1.1rem;line-height:1.7;max-width:700px">Η Αφήγηση συγκεντρώνει σε ένα μέρος τα ελληνικά audiobooks του καναλιού μας, για να τα ακούτε όπου κι αν βρίσκεστε. Αποστολή μας είναι η ανάδειξη και διάδοση της κλασικής ελληνικής λογοτεχνίας και φιλοσοφίας μέσα από ζωντανές, προσεγμένες αφηγήσεις.</p>';
+  else if(page==='contact')m.innerHTML=`<h1>Επικοινωνία</h1><p style="font-size:1.1rem;margin-bottom:20px">Γράψτε μας για προτάσεις, διορθώσεις ή θέματα δικαιωμάτων.</p><a class="btn gold" href="mailto:${esc(CONFIG.email)}">Στείλτε email</a>`;
   else if(page==='legal')m.innerHTML='<h1>Πνευματικά δικαιώματα και απόρρητο</h1><p>Δημοσιεύουμε μόνο ηχογραφήσεις για τις οποίες έχουμε τα δικαιώματα ή άδεια. Απαγορεύεται η αναδημοσίευσή τους χωρίς άδεια. Αν θεωρείτε ότι θίγονται δικαιώματά σας, επικοινωνήστε μαζί μας και θα εξετάσουμε άμεσα το αίτημα.</p><p>Τα αγαπημένα, το ιστορικό και το σημείο ακρόασης αποθηκεύονται μόνο στη συσκευή σας. Δεν χρησιμοποιούμε διαφημιστικά cookies. Οι πάροχοι φιλοξενίας και γραμματοσειρών λαμβάνουν τεχνικά στοιχεία, όπως τη διεύθυνση IP.</p>';
   else{
     const recent=store.get('recent',[]).map(id=>all.find(b=>b.id===id)).filter(Boolean);
     const liked=new Set(recent.map(b=>b.category));
     const f=all.find(b=>b.featured);
-    m.innerHTML=`<div class="hero"><h1>Βιβλία που ακούγονται.</h1><p>Καλώς ήρθατε. Διαλέξτε ένα βιβλίο και συνεχίστε την ακρόαση από εκεί που τη σταματήσατε.</p><form id="hs" class="row"><input id="hq" type="search" placeholder="Τίτλος, συγγραφέας, αφηγητής…" aria-label="Αναζήτηση"><button class="gold">Αναζήτηση</button></form></div>
-    ${f?`<h2>Προτεινόμενο</h2><div class="book"><a href="#book/${f.id}">${cover(f)}</a><div><h3>${esc(f.title)}</h3><p>${esc(f.author)}</p><p>${esc(f.description)}</p><button class="gold" data-act="play" data-id="${f.id}">▶ Ακούστε</button></div></div>`:''}
-    ${section('Ακούσατε πρόσφατα',recent)}${section('Νέες Κυκλοφορίες',all.slice(0,5))}${section('Δημοφιλή',popular(all).slice(0,5))}
-    ${section('Σας προτείνουμε',all.filter(b=>liked.has(b.category)&&!recent.includes(b)).slice(0,5))}
-    <h2>Κατηγορίες</h2>${chips()}<h2>Το κανάλι μας στο YouTube</h2><p>Ακολουθήστε μας για νέες αφηγήσεις.</p><a class="btn gold" target="_blank" rel="noopener" href="${esc(CONFIG.youtube)}">Επισκεφθείτε το κανάλι</a>`;
+    m.innerHTML=`<div class="hero"><h1>Βιβλία που ακούγονται.</h1><p>Καλώς ήρθατε στην Αφήγηση. Διαλέξτε ένα βιβλίο, πατήστε αναπαραγωγή και συνεχίστε την ακρόαση από εκεί που τη σταματήσατε.</p><form id="hs" class="row"><input id="hq" type="search" placeholder="Τίτλος, συγγραφέας, αφηγητής…" aria-label="Αναζήτηση" style="flex:1;max-width:400px"><button class="gold">Αναζήτηση</button></form></div>
+    ${f?`<h2>Προτεινόμενο</h2><div class="book"><a href="#book/${f.id}">${cover(f)}</a><div><h3>${esc(f.title)}</h3><p style="color:var(--gold-light);margin:4px 0 12px;font-size:0.95rem">${esc(f.author)}</p><p style="margin-bottom:20px;color:var(--text-muted);font-size:1.02rem">${esc(f.description)}</p><button class="gold" data-act="play" data-id="${f.id}">▶ Ακούστε</button></div></div>`:''}
+    ${section('Ακούσατε πρόσφατα',recent)}${section('Νέες Κυκλοφορίες',all.slice(0,6))}${section('Δημοφιλή',popular(all).slice(0,6))}
+    ${section('Σας προτείνουμε',all.filter(b=>liked.has(b.category)&&!recent.includes(b)).slice(0,6))}
+    <h2>Κατηγορίες</h2>${chips()}<h2>Το κανάλι μας στο YouTube</h2><p style="color:var(--text-muted);margin-bottom:18px">Ακολουθήστε μας για νέες λογοτεχνικές αφηγήσεις και ενημερώσεις.</p><a class="btn gold" target="_blank" rel="noopener" href="${esc(CONFIG.youtube)}">Επισκεφθείτε το κανάλι</a>`;
     $('#hs').onsubmit=e=>{e.preventDefault();query=$('#hq').value;location.hash='library'};
   }
 }
@@ -233,7 +260,7 @@ function silence(){const n=480000,a=new Uint8Array(44+n).fill(128),v=new DataVie
 function play(b){
   if(current?.id!==b.id){
     current=b;au.src=b.audio||silence();au.defaultPlaybackRate=au.playbackRate=+$('#rate').value;
-    $('#now').innerHTML=`<a href="#book/${b.id}">${esc(b.title)}, ${esc(b.author)}</a>`;
+    $('#now').innerHTML=`${b.cover?`<img src="${esc(b.cover)}" alt="" onerror="this.remove()">`:''}<div id="now-info"><div id="now-title">${esc(b.title)}</div><div id="now-author">${esc(b.author)}</div></div>`;
     store.set('recent',[b.id,...store.get('recent',[]).filter(x=>x!==b.id)].slice(0,5));
     if(sb)sb.rpc('add_play',{book:b.id}).then();
   }
