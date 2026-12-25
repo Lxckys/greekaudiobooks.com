@@ -85,12 +85,24 @@ const DEMO=[
 ['Ἱστορία ἑνὸς πιθήκου','Ἐμμανουήλ Ροΐδης','Ελληνική Λογοτεχνία','Ειρωνικό, ψευδο-επιστημονικό σχολιασμό της μνήμης και την ανάμνηση ενός πίνακα του ζωγράφου Ίζολα σε έκθεση του Λιβόρνου.',260],
 ['Ἡ ἑορτή τοῦ πατρός μου','Ἐμμανουήλ Ροΐδης','Ελληνική Λογοτεχνία','Ο μικρός αφηγητής πιέζεται ασφυκτικά από την αυστηρή μητέρα του να αποστηθίσει μια πομπώδη αρχαΐζουσα προσφώνηση.',150],
 ['Ἐπικήδειος','Ἰωάννης Κονδυλάκης','Ελληνική Λογοτεχνία','Η συντροφιά που συνήθιζε να τρέχει με άλογα και να επισκέπτεται τον εξηντάχρονο Καμαριανό.',95]];
+const AUDIO_BY_TITLE={
+  'Τὸ Χριστόψωμο':'./audio/track1.mp3',
+  'Τὸ κρυφὸ Μανδράκι':'./audio/track2.mp3',
+  'Ὁ Γιαννάκης':'./audio/track3.mp3'
+};
 const sb=CONFIG.url&&window.supabase?supabase.createClient(CONFIG.url,CONFIG.key):null;
 const fileURL=(bucket,path)=>path&&sb?sb.storage.from(bucket).getPublicUrl(path).data.publicUrl:'';
 let books=[],current=null,editing=null,query='';
 
 async function load(){
-  if(!sb){books=DEMO.map((d,i)=>({id:'demo'+i,title:d[0],author:d[1],category:d[2],description:d[3],plays:d[4],narrator:'Δείγμα',duration:60,published:true,featured:i===0,published_on:`2026-12-${20-i}`}));return}
+  if(!sb){
+    books=DEMO.map((d,i)=>({
+      id:'demo'+i,title:d[0],author:d[1],category:d[2],description:d[3],plays:d[4],
+      narrator:'Δείγμα',duration:60,published:true,featured:i===0,
+      published_on:`2026-12-${20-i}`,audio:AUDIO_BY_TITLE[d[0]]||''
+    }));
+    return;
+  }
   const{data,error}=await sb.from('books').select('*').order('published_on',{ascending:false});
   if(error)throw error;
   books=data.map(b=>({...b,cover:fileURL('covers',b.cover_path),audio:fileURL('audio',b.audio_path)}));
@@ -139,20 +151,8 @@ function render(){
 
 async function admin(){
   const m=$('main');
-  if(!sb){
-  const AUDIO_BY_TITLE={
-    'Τὸ Χριστόψωμο':'./audio/track1.mp3',
-    'Τὸ κρυφὸ Μανδράκι':'./audio/track2.mp3',
-    'Ὁ Γιαννάκης':'./audio/track3.mp3'
-  };
-  books=DEMO.map((d,i)=>({
-    id:'demo'+i,title:d[0],author:d[1],category:d[2],description:d[3],plays:d[4],
-    narrator:'Δείγμα',duration:60,published:true,featured:i===0,
-    published_on:`2026-12-${20-i}`,audio:AUDIO_BY_TITLE[d[0]]||''
-  }));
-  return;
-}
-
+  if(!sb){m.innerHTML='<h1>Διαχείριση</h1><p>Συμπληρώστε πρώτα url και key του Supabase στο CONFIG (δείτε το README).</p>';return}
+  const{data:{session}}=await sb.auth.getSession();
   if(!session){
     m.innerHTML='<h1>Σύνδεση διαχειριστή</h1><form id="login" class="form"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Κωδικός" required><button class="gold">Σύνδεση</button></form>';
     $('#login').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;const{error}=await sb.auth.signInWithPassword({email:f.email.value,password:f.password.value});if(error)return alert('Η σύνδεση απέτυχε: '+error.message);await load();admin()};
