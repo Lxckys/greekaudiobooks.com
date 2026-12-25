@@ -47,14 +47,16 @@ footer{border-top:1px solid var(--line);margin-top:60px}
 <a href="#library" aria-label="Αναζήτηση">🔍</a>
 <button id="menu" aria-label="Μενού">☰</button>
 <nav>
-<a href="#home">Αρχική</a><a href="#library">Όλα τα Audiobooks</a><a href="#categories">Κατηγορίες</a><a href="#popular">Δημοφιλή</a><a href="#new">Νέες Κυκλοφορίες</a><a class="yt" target="_blank" rel="noopener">Το Κανάλι μου</a><a href="#about">Σχετικά με εμάς</a><a href="#contact">Επικοινωνία</a>
+<a href="#home">Αρχική</a><a href="#library">Όλα τα Audiobooks</a><a href="#categories">Κατηγορίες</a><a href="#popular">Δημοφιλή</a><a href="#new">Νέες Κυκλοφορίες</a><a class="yt" target="_blank" rel="noopener noreferrer">Το Κανάλι μου</a><a href="#about">Σχετικά με εμάς</a><a href="#contact">Επικοινωνία</a>
 </nav>
 </header>
 <main>Φόρτωση…</main>
-<footer class="row"><span>© Αφήγηση</span><a href="#legal">Πνευματικά δικαιώματα και απόρρητο</a><a href="#contact">Επικοινωνία</a><a class="yt" target="_blank" rel="noopener"><a href="http://www.youtube.com/channel/UCT2bLN7Uh8ITF__0JyIEXwg" target="_blank" rel="noopener noreferrer">
-  YouTube: Ὀρφέας Λεοντίου
-</a>
-</a></footer>
+<footer class="row">
+<span>© Αφήγηση</span>
+<a href="#legal">Πνευματικά δικαιώματα και απόρρητο</a>
+<a href="#contact">Επικοινωνία</a>
+<a class="yt" target="_blank" rel="noopener noreferrer">YouTube: Ὀρφέας Λεοντίου</a>
+</footer>
 <div id="player" hidden>
 <div class="row" id="now"></div>
 <div class="row">
@@ -68,7 +70,7 @@ footer{border-top:1px solid var(--line);margin-top:60px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ΡΥΘΜΙΣΕΙΣ: συμπληρώστε τα δικά σας στοιχεία (το anon/publishable key είναι δημόσιο, ΠΟΤΕ το secret/service_role)
-const CONFIG={url:'',key:'',youtube:'http://www.youtube.com/channel/UCT2bLN7Uh8ITF__0JyIEXwg/',email:'info@example.com'};
+const CONFIG={url:'',key:'',youtube:'http://www.youtube.com/channel/UCT2bLN7Uh8ITF__0JyIEXwg',email:'info@example.com'};
 const $=s=>document.querySelector(s), au=$('#au');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -80,12 +82,11 @@ const DEMO=[
 ['Τὸ Χριστόψωμο','Αλέξανδρος Παπαδιαμάντης','Ελληνική Λογοτεχνία','Κλασικό μοτίβο της «κακής πεθεράς» και μετατρέπει το γιορτινό σκηνικό σε τραγωδία ειρωνείας.',320],
 ['Τὸ κρυφὸ Μανδράκι','Αλέξανδρος Παπαδιαμάντης','Ελληνική Λογοτεχνία','Χειμωνιάτικα Χριστούγεννα σε νησιώτικο τοπίο, με κακοκαιρία, χιόνια μέχρι τον γιαλό και την αγωνία των κατοίκων για τα προμήθειες της γιορτής.',210],
 ['Ὁ Γιαννάκης','Παύλος Νιρβάνας','Ελληνική Λογοτεχνία','Στο γνωστό έμμετρο κείμενο ο πρωταγωνιστής είναι ο απλοϊκός Γιάννης που ερωτεύεται την κόρη του παπά.',180],
-['Ἱστορία ἑνὸς πιθήκου','Ἐμμανουήλ Ροΐδης','Ελληνική Λογοτεχνία','Ειρωνικό, ψευδο-επιστημονικό σχολιασμό της μνήμης και την ανάμνηση ενός πίνακα του ζωγράφου Ίζολα σε έκθεση του Λιβόρνου.
-',260],
+['Ἱστορία ἑνὸς πιθήκου','Ἐμμανουήλ Ροΐδης','Ελληνική Λογοτεχνία','Ειρωνικό, ψευδο-επιστημονικό σχολιασμό της μνήμης και την ανάμνηση ενός πίνακα του ζωγράφου Ίζολα σε έκθεση του Λιβόρνου.',260],
 ['Ἡ ἑορτή τοῦ πατρός μου','Ἐμμανουήλ Ροΐδης','Ελληνική Λογοτεχνία','Ο μικρός αφηγητής πιέζεται ασφυκτικά από την αυστηρή μητέρα του να αποστηθίσει μια πομπώδη αρχαΐζουσα προσφώνηση.',150],
 ['Ἐπικήδειος','Ἰωάννης Κονδυλάκης','Ελληνική Λογοτεχνία','Η συντροφιά που συνήθιζε να τρέχει με άλογα και να επισκέπτεται τον εξηντάχρονο Καμαριανό.',95]];
 const sb=CONFIG.url&&window.supabase?supabase.createClient(CONFIG.url,CONFIG.key):null;
-const fileURL=(bucket,path)=>path?sb.storage.from(bucket).getPublicUrl(path).data.publicUrl:'';
+const fileURL=(bucket,path)=>path&&sb?sb.storage.from(bucket).getPublicUrl(path).data.publicUrl:'';
 let books=[],current=null,editing=null,query='';
 
 async function load(){
@@ -234,7 +235,7 @@ $('#vol').oninput=e=>au.volume=e.target.value;
 $('#rate').onchange=e=>au.defaultPlaybackRate=au.playbackRate=+e.target.value;
 $('#menu').onclick=()=>$('nav').classList.toggle('open');
 document.querySelectorAll('.yt').forEach(a=>a.href=CONFIG.youtube);
-load().then(()=>{onhashchange=render;render()}).catch(()=>$('main').textContent='Δεν φορτώθηκαν τα audiobooks. Ανανεώστε τη σελίδα.');
+load().then(()=>{onhashchange=render;render()}).catch(err=>{console.error(err);$('main').textContent='Δεν φορτώθηκαν τα audiobooks. Ανανεώστε τη σελίδα.'});
 </script>
 </body>
 </html>
