@@ -140,14 +140,19 @@ function render(){
 async function admin(){
   const m=$('main');
   if(!sb){
-  const localAudio=['./audio/track1.mp3','./audio/track2.mp3','./audio/track3.mp3'];
+  const AUDIO_BY_TITLE={
+    'Τὸ Χριστόψωμο':'./audio/track1.mp3',
+    'Τὸ κρυφὸ Μανδράκι':'./audio/track2.mp3',
+    'Ὁ Γιαννάκης':'./audio/track3.mp3'
+  };
   books=DEMO.map((d,i)=>({
     id:'demo'+i,title:d[0],author:d[1],category:d[2],description:d[3],plays:d[4],
     narrator:'Δείγμα',duration:60,published:true,featured:i===0,
-    published_on:`2026-12-${20-i}`,audio:localAudio[i]||''
+    published_on:`2026-12-${20-i}`,audio:AUDIO_BY_TITLE[d[0]]||''
   }));
   return;
 }
+
   if(!session){
     m.innerHTML='<h1>Σύνδεση διαχειριστή</h1><form id="login" class="form"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Κωδικός" required><button class="gold">Σύνδεση</button></form>';
     $('#login').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;const{error}=await sb.auth.signInWithPassword({email:f.email.value,password:f.password.value});if(error)return alert('Η σύνδεση απέτυχε: '+error.message);await load();admin()};
