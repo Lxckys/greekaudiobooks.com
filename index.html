@@ -86,9 +86,9 @@ const DEMO=[
 ['Ἡ ἑορτή τοῦ πατρός μου','Ἐμμανουήλ Ροΐδης','Ελληνική Λογοτεχνία','Ο μικρός αφηγητής πιέζεται ασφυκτικά από την αυστηρή μητέρα του να αποστηθίσει μια πομπώδη αρχαΐζουσα προσφώνηση.',150],
 ['Ἐπικήδειος','Ἰωάννης Κονδυλάκης','Ελληνική Λογοτεχνία','Η συντροφιά που συνήθιζε να τρέχει με άλογα και να επισκέπτεται τον εξηντάχρονο Καμαριανό.',95]];
 const AUDIO_BY_TITLE={
-  'Τὸ Χριστόψωμο':'./audio/track1.mp3',
-  'Τὸ κρυφὸ Μανδράκι':'./audio/track2.mp3',
-  'Ὁ Γιαννάκης':'./audio/track3.mp3'
+  'Τὸ Χριστόψωμο':'./track1.mp3',
+  'Τὸ κρυφὸ Μανδράκι':'./track2.mp3',
+  'Ὁ Γιαννάκης':'./track3.mp3'
 };
 const sb=CONFIG.url&&window.supabase?supabase.createClient(CONFIG.url,CONFIG.key):null;
 const fileURL=(bucket,path)=>path&&sb?sb.storage.from(bucket).getPublicUrl(path).data.publicUrl:'';
